@@ -1,0 +1,26 @@
+import cv2
+import os
+
+image_folder = 'openCV\JPG'
+output_video = 'images.avi'
+frame_width = 400
+frame_height = 300
+frame_rate = 2 
+
+exts = {".png", ".jpg", ".jpeg", ".bmp"}
+images = [f for f in os.listdir(image_folder) if os.path.splitext(f)[1].lower() in exts]
+images.sort()
+
+fourcc = cv2.VideoWriter_fourcc(*'XVID')
+output = cv2.VideoWriter(output_video, fourcc, frame_rate, (frame_width, frame_height))
+
+for image_file in images:
+    img_path = os.path.join(image_folder, image_file)
+    img = cv2.imread(img_path)
+    
+    if img is None:
+        print(f"Warning: Could not read {img_path}")
+    img_resized = cv2.resize(img, (frame_width, frame_height))
+    output.write(img_resized)
+
+cv2.destroyAllWindows()
